@@ -1,0 +1,2084 @@
+<!DOCTYPE html>
+<html lang="id" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABI STORE — Exclusive Digital Services & Gaming Accounts</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel, Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Cinzel"', 'serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: {
+                            950: '#070709',
+                            900: '#0d0d11',
+                            850: '#131319',
+                            800: '#1a1a22',
+                        },
+                        champagne: {
+                            100: '#fbf6ec',
+                            200: '#f3e5c8',
+                            300: '#e6c994',
+                            400: '#d4af37',
+                            500: '#b89028',
+                            600: '#926f1c',
+                        },
+                        rosegold: {
+                            300: '#eabfb9',
+                            400: '#d49a91',
+                            500: '#b76e79',
+                        }
+                    },
+                    animation: {
+                        'shimmer': 'shimmer 3s linear infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        shimmer: {
+                            '0%': { backgroundPosition: '200% center' },
+                            '100%': { backgroundPosition: '-200% center' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-6px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #070709;
+            color: #f4f1ea;
+            background-image: 
+                radial-gradient(circle at 15% 10%, rgba(212, 175, 55, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 30%, rgba(183, 110, 121, 0.07) 0%, transparent 45%),
+                radial-gradient(circle at 50% 90%, rgba(212, 175, 55, 0.05) 0%, transparent 50%);
+            background-attachment: fixed;
+        }
+
+        /* Luxury Glassmorphism */
+        .glass-card {
+            background: linear-gradient(145deg, rgba(22, 22, 29, 0.78), rgba(12, 12, 16, 0.92));
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(212, 175, 55, 0.16);
+            box-shadow: 0 10px 35px -10px rgba(0, 0, 0, 0.75);
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(212, 175, 55, 0.45);
+            box-shadow: 0 16px 40px -12px rgba(212, 175, 55, 0.14);
+            transform: translateY(-3px);
+        }
+
+        .glass-nav {
+            background: rgba(9, 9, 12, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.18);
+        }
+
+        /* Metallic Gold Gradient Text */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #f3e5c8 0%, #d4af37 45%, #eabfb9 75%, #f3e5c8 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 6s linear infinite;
+        }
+
+        /* Gold Button */
+        .btn-gold {
+            background: linear-gradient(135deg, #e6c994 0%, #d4af37 50%, #b89028 100%);
+            color: #09090b;
+            font-weight: 700;
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.25);
+            transition: all 0.25s ease;
+        }
+
+        .btn-gold:hover:not(:disabled) {
+            filter: brightness(1.08);
+            box-shadow: 0 6px 26px rgba(212, 175, 55, 0.42);
+            transform: translateY(-1px);
+        }
+
+        .btn-gold:disabled {
+            background: #27272f;
+            color: #71717a;
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #09090b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(212, 175, 55, 0.35);
+            border-radius: 99px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(212, 175, 55, 0.6);
+        }
+
+        /* Hide scrollbar for category pills */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-champagne-400 selection:text-obsidian-950">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed top-20 right-4 z-[100] flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- Top Store Announcement Banner -->
+    <div id="store-announcement-bar" class="bg-gradient-to-r from-obsidian-900 via-champagne-600/25 to-obsidian-900 border-b border-champagne-400/20 text-xs sm:text-sm py-2 px-4 text-center text-champagne-200 font-medium">
+        <span id="announcement-text">✨ Selamat datang di ABI STORE — Layanan Digital & Akun Gaming Terpercaya. Gunakan kode promo saat checkout!</span>
+    </div>
+
+    <!-- Sticky Header Navigation -->
+    <header class="glass-nav sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-18 py-3 gap-3">
+                
+                <!-- Brand & Secret Admin Trigger (5x Click on Logo) -->
+                <div class="flex items-center gap-3.5 select-none">
+                    <div id="secret-logo-trigger" onclick="handleLogoSecretClick()" title="ABI STORE" class="relative cursor-pointer group">
+                        <div class="absolute -inset-0.5 bg-gradient-to-tr from-champagne-400 to-rosegold-400 rounded-full opacity-75 group-hover:opacity-100 blur-[2px] transition"></div>
+                        <img src="https://docku.web.id/cb02ff535309.jpg" 
+                             onerror="this.src='https://placehold.co/100x100/141419/d4af37?text=ABI'"
+                             alt="Logo ABI STORE" 
+                             class="relative w-11 h-11 sm:w-12 sm:h-12 rounded-full object-cover border-2 border-champagne-300">
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h1 class="font-serif text-lg sm:text-xl font-bold tracking-wider text-gold-gradient">ABI STORE</h1>
+                            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-champagne-400/15 text-champagne-300 border border-champagne-400/30">
+                                OFFICIAL
+                            </span>
+                        </div>
+                        <!-- Real-time Store Status Badge -->
+                        <div id="header-store-status" class="flex items-center gap-1.5 text-xs mt-0.5">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                            <span class="text-emerald-300 font-medium">Buka</span>
+                            <span class="text-zinc-500 text-[11px]" id="header-store-hours">(08:00 - 22:00 WIB)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Header Actions -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Mode Switcher (Only visible when Admin is authenticated) -->
+                    <button id="admin-mode-toggle-btn" onclick="toggleAdminView()" class="hidden items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold bg-rosegold-500/20 text-rosegold-300 border border-rosegold-400/40 hover:bg-rosegold-500/30 transition">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span id="admin-toggle-label">Panel Admin</span>
+                    </button>
+
+                    <!-- WhatsApp Channel Link -->
+                    <a href="https://whatsapp.com/channel/0029VbDqw7tADTOEE2wbAK1i" target="_blank" rel="noopener noreferrer"
+                       class="flex items-center gap-2 px-3 sm:px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-500/10 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/20 transition">
+                        <i class="fa-brands fa-whatsapp text-sm"></i>
+                        <span class="hidden md:inline">Saluran ABI STORE</span>
+                    </a>
+
+                    <!-- Buyer Dashboard Button -->
+                    <button onclick="openBuyerDashboard()" class="relative flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold bg-champagne-400/15 text-champagne-200 border border-champagne-400/35 hover:bg-champagne-400/25 transition">
+                        <i class="fa-solid fa-receipt text-champagne-400"></i>
+                        <span>Dashboard Pembeli</span>
+                        <span id="buyer-order-badge" class="hidden px-1.5 py-0.2 text-[10px] font-bold rounded-full bg-champagne-400 text-obsidian-950">0</span>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- MAIN STOREFRONT VIEW (PUBLIC)                                         -->
+    <!-- ===================================================================== -->
+    <main id="storefront-view" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-10">
+        
+        <!-- Store Closed Alert Banner (Shown automatically when closed) -->
+        <div id="closed-store-warning" class="hidden glass-card rounded-2xl p-4 border-rose-500/40 bg-rose-950/20 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-rose-500/20 border border-rose-500/40 flex items-center justify-center text-rose-400 shrink-0">
+                    <i class="fa-solid fa-moon text-lg"></i>
+                </div>
+                <div>
+                    <h3 class="text-sm font-bold text-rose-300">Toko Sedang Tutup / Di Luar Jam Operasional</h3>
+                    <p class="text-xs text-zinc-400 mt-0.5">Pesanan tetap dapat dikirim, namun akan diproses oleh Admin saat jam operasional dibuka kembali (<span id="closed-hours-text">08:00 - 22:00 WIB</span>).</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hero Section -->
+        <section class="glass-card rounded-3xl p-6 sm:p-10 relative overflow-hidden">
+            <div class="absolute -right-20 -top-20 w-72 h-72 rounded-full bg-champagne-400/10 blur-3xl pointer-events-none"></div>
+            <div class="absolute -left-20 -bottom-20 w-72 h-72 rounded-full bg-rosegold-500/10 blur-3xl pointer-events-none"></div>
+
+            <div class="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+                <div class="space-y-4 max-w-2xl">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-champagne-400/10 border border-champagne-400/30 text-champagne-300 text-xs font-medium">
+                        <i class="fa-solid fa-crown text-champagne-400"></i>
+                        <span>Premium Digital Service & Gaming Marketplace</span>
+                    </div>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-white">
+                        Solusi Layanan Digital & <span class="text-gold-gradient">Akun Sultan</span> Terpercaya
+                    </h2>
+                    <p class="text-zinc-400 text-sm sm:text-base leading-relaxed">
+                        Nikmati kemudahan transaksi cepat, transparan, dan aman bersama <strong class="text-champagne-200">ABI STORE</strong>. Tersedia Jasa Order Jasteb, Paket Reseller, Paid Promote Grup, hingga Akun Free Fire (Epep) pilihan.
+                    </p>
+                    <div class="flex flex-wrap items-center gap-3 pt-2">
+                        <a href="#katalog-section" class="btn-gold px-6 py-3 rounded-xl text-sm inline-flex items-center gap-2">
+                            <span>Jelajahi Katalog</span>
+                            <i class="fa-solid fa-arrow-down text-xs"></i>
+                        </a>
+                        <a href="https://wa.me/6289603532926" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl text-sm font-semibold bg-white/5 hover:bg-white/10 text-zinc-200 border border-white/10 inline-flex items-center gap-2 transition">
+                            <i class="fa-brands fa-whatsapp text-emerald-400 text-base"></i>
+                            <span>Hubungi Admin</span>
+                        </a>
+                        <button onclick="openQrisModal()" class="px-5 py-3 rounded-xl text-sm font-semibold bg-champagne-400/10 hover:bg-champagne-400/20 text-champagne-300 border border-champagne-400/30 inline-flex items-center gap-2 transition">
+                            <i class="fa-solid fa-qrcode"></i>
+                            <span>Lihat QRIS</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Store Info Highlight Card -->
+                <div class="w-full lg:w-80 bg-obsidian-950/80 border border-champagne-400/25 rounded-2xl p-5 space-y-4 shrink-0">
+                    <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                        <span class="text-xs uppercase tracking-wider text-zinc-400 font-semibold">Informasi Resmi</span>
+                        <span class="text-xs text-champagne-400 font-mono">VERIFIED</span>
+                    </div>
+                    <div class="space-y-3 text-xs">
+                        <div class="flex items-center justify-between">
+                            <span class="text-zinc-400"><i class="fa-brands fa-whatsapp text-emerald-400 w-5"></i> WhatsApp</span>
+                            <a href="https://wa.me/6289603532926" target="_blank" class="font-mono text-champagne-200 hover:underline">089603532926</a>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-zinc-400"><i class="fa-regular fa-envelope text-rosegold-400 w-5"></i> Email</span>
+                            <span class="font-mono text-zinc-200 text-[11px]">abdilahabi4567@gmail.com</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-zinc-400"><i class="fa-solid fa-clock text-champagne-400 w-5"></i> Operasional</span>
+                            <span id="hero-schedule-display" class="font-mono text-zinc-200">08:00 - 22:00 WIB</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-zinc-400"><i class="fa-solid fa-wallet text-champagne-400 w-5"></i> Pembayaran</span>
+                            <span class="text-emerald-300 font-semibold">QRIS All Payment</span>
+                        </div>
+                    </div>
+                    <a href="https://whatsapp.com/channel/0029VbDqw7tADTOEE2wbAK1i" target="_blank" rel="noopener noreferrer"
+                       class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-emerald-600/25 to-emerald-500/15 hover:from-emerald-600/35 hover:to-emerald-500/25 border border-emerald-500/35 text-emerald-300 text-xs font-semibold flex items-center justify-center gap-2 transition">
+                        <i class="fa-solid fa-bullhorn"></i>
+                        <span>Gabung Saluran Info Promo</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Category Filter Navigation -->
+        <section id="katalog-section" class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h3 class="font-serif text-2xl font-bold text-champagne-200">Katalog Layanan & Produk</h3>
+                    <p class="text-xs sm:text-sm text-zinc-400">Pilih kategori layanan atau akun game yang Anda inginkan</p>
+                </div>
+
+                <!-- Category Pills -->
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="category-tabs">
+                    <button onclick="filterCategory('ALL')" data-cat="ALL" class="cat-pill active px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap border transition bg-champagne-400 text-obsidian-950 border-champagne-400">
+                        Semua Layanan
+                    </button>
+                    <button onclick="filterCategory('Jasteb')" data-cat="Jasteb" class="cat-pill px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap border border-white/10 bg-obsidian-850 text-zinc-300 hover:border-champagne-400/40 transition">
+                        ⚡ Jasa Order Jasteb
+                    </button>
+                    <button onclick="filterCategory('Reseller')" data-cat="Reseller" class="cat-pill px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap border border-white/10 bg-obsidian-850 text-zinc-300 hover:border-champagne-400/40 transition">
+                        👑 Reseller Jasteb
+                    </button>
+                    <button onclick="filterCategory('PP Grup')" data-cat="PP Grup" class="cat-pill px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap border border-white/10 bg-obsidian-850 text-zinc-300 hover:border-champagne-400/40 transition">
+                        📢 Paid Promote Grup
+                    </button>
+                    <button onclick="filterCategory('Akun Epep')" data-cat="Akun Epep" class="cat-pill px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap border border-white/10 bg-obsidian-850 text-zinc-300 hover:border-champagne-400/40 transition">
+                        🔥 Akun Epep (FF)
+                    </button>
+                    <button onclick="filterCategory('Bug WA')" data-cat="Bug WA" class="cat-pill px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap border border-white/10 bg-obsidian-850 text-zinc-300 hover:border-champagne-400/40 transition">
+                        🛡️ Jasa Bug WA
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dynamic Catalog Container -->
+            <div id="catalog-container" class="space-y-12"></div>
+        </section>
+
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- HIDDEN ADMIN DASHBOARD VIEW (ONLY ACCESSIBLE AFTER SECRET CODE)       -->
+    <!-- ===================================================================== -->
+    <section id="admin-panel-view" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+        
+        <!-- Admin Top Bar -->
+        <div class="glass-card rounded-2xl p-5 sm:p-6 border-champagne-400/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-champagne-400 to-rosegold-500 flex items-center justify-center text-obsidian-950 text-xl font-bold shadow-lg">
+                    <i class="fa-solid fa-crown"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h2 class="font-serif text-xl sm:text-2xl font-bold text-champagne-200">ABI STORE — Control Center</h2>
+                        <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Admin Active</span>
+                    </div>
+                    <p class="text-xs text-zinc-400 mt-0.5">Kelola jadwal toko, katalog layanan, posting akun Epep, kode promo & pesanan pembeli.</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2.5">
+                <button onclick="toggleAdminView()" class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-white/10 hover:bg-white/15 text-white border border-white/15 transition">
+                    <i class="fa-solid fa-store mr-1.5"></i>Lihat Toko Publik
+                </button>
+                <button onclick="logoutAdmin()" class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/35 transition">
+                    <i class="fa-solid fa-right-from-bracket mr-1.5"></i>Kunci Admin
+                </button>
+            </div>
+        </div>
+
+        <!-- Admin Quick Stats -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4" id="admin-stats-grid">
+            <!-- Populated by JS -->
+        </div>
+
+        <!-- Admin Navigation Tabs -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar border-b border-white/10 pb-3">
+            <button onclick="switchAdminTab('orders')" data-admintab="orders" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-champagne-400 text-obsidian-950 transition whitespace-nowrap">
+                <i class="fa-solid fa-cart-shopping mr-1.5"></i>Pesanan Masuk
+            </button>
+            <button onclick="switchAdminTab('products')" data-admintab="products" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs font-semibold bg-obsidian-850 text-zinc-300 hover:text-white transition whitespace-nowrap">
+                <i class="fa-solid fa-boxes-stacked mr-1.5"></i>Kelola Produk & Jasa
+            </button>
+            <button onclick="switchAdminTab('epep')" data-admintab="epep" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs font-semibold bg-obsidian-850 text-zinc-300 hover:text-white transition whitespace-nowrap">
+                <i class="fa-solid fa-fire mr-1.5"></i>Posting Akun Epep
+            </button>
+            <button onclick="switchAdminTab('promos')" data-admintab="promos" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs font-semibold bg-obsidian-850 text-zinc-300 hover:text-white transition whitespace-nowrap">
+                <i class="fa-solid fa-ticket mr-1.5"></i>Kode Promo & Diskon
+            </button>
+            <button onclick="switchAdminTab('schedule')" data-admintab="schedule" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs font-semibold bg-obsidian-850 text-zinc-300 hover:text-white transition whitespace-nowrap">
+                <i class="fa-solid fa-clock mr-1.5"></i>Jadwal & Pengaturan Toko
+            </button>
+        </div>
+
+        <!-- TAB 1: PESANAN MASUK -->
+        <div id="admin-tab-orders" class="admin-tab-content space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <h3 class="font-serif text-lg font-bold text-champagne-200">Daftar Transaksi & Pesanan Pembeli</h3>
+                <button onclick="exportOrdersCSV()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/25 transition self-start">
+                    <i class="fa-solid fa-file-csv mr-1.5"></i>Export CSV
+                </button>
+            </div>
+            <div id="admin-orders-list" class="space-y-3"></div>
+        </div>
+
+        <!-- TAB 2: KELOLA PRODUK & JASA -->
+        <div id="admin-tab-products" class="admin-tab-content hidden space-y-6">
+            <div class="glass-card rounded-2xl p-5 sm:p-6">
+                <h3 class="font-serif text-lg font-bold text-champagne-200 mb-4" id="product-form-title">Tambah Paket / Produk Layanan Baru</h3>
+                <form id="admin-product-form" onsubmit="saveAdminProduct(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <input type="hidden" id="prod-edit-id">
+                    <div>
+                        <label class="block text-xs text-zinc-400 mb-1.5">Kategori Layanan</label>
+                        <select id="prod-category" required class="w-full bg-obsidian-950 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-champagne-400 outline-none">
+                            <option value="Jasteb">Jasa Order Jasteb</option>
+                            <option value="Reseller">Reseller Jasteb</option>
+                            <option value="PP Grup">Paid Promoted Grup</option>
+                            <option value="Bug WA">Jasa Bug WA</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-zinc-400 mb-1.5">Nama Paket / Produk</label>
+                        <input type="text" id="prod-name" required placeholder="Contoh: 200 RESS" class="w-full bg-obsidian-950 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-champagne-400 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-zinc-400 mb-1.5">Harga (Rp)</label>
+                        <input type="number" id="prod-price" required min="0" placeholder="Contoh: 12000" class="w-full bg-obsidian-950 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-champagne-400 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-zinc-400 mb-1.5">Status Ketersediaan</label>
+                        <select id="prod-available" class="w-full bg-obsidian-950 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-champagne-400 outline-none">
+                            <option value="true">Tersedia (Aktif)</option>
+                            <option value="false">Belum Tersedia (Nonaktif)</option>
+                        </select>
+                    </div>
+                    <div class="sm:col-span-2 lg:col-span-3">
+                        <label class="block text-xs text-zinc-400 mb-1.5">Deskripsi Singkat / Keterangan Tambahan</label>
+                        <input type="text" id="prod-desc" placeholder="Keterangan paket atau benefit..." class="w-full bg-obsidian-950 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-champagne-400 outline-none">
+                    </div>
+                    <div class="flex items-end gap-2">
+                        <button type="submit" class="btn-gold w-full py-2.5 px-4 rounded-xl text-xs">
+                            <i class="fa-solid fa-plus mr-1"></i>Simpan Produk
+                        </button>
+                        <button type="button" id="cancel-prod-edit" onclick="resetProductForm()" class="hidden py-2.5 px-3 rounded-xl text-xs bg-white/10 text-zinc-300">Batal</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="glass-card rounded-2xl p-5 sm:p-6">
+                <h3 class="font-serif text-lg font-bold text-champagne-200 mb-4">Daftar Seluruh Layanan & Paket</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead>
+                            <tr class="border-b border-white/10 text-zinc-400">
+                                <th class="py-3 px-3">Kategori</th>
+                                <th class="py-3 px-3">Nama Paket</th>
+                                <th class="py-3 px-3">Harga</th>
+                                <th class="py-3 px-3">Status</th>
+                                <th class="py-3 px-3 text-right">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-products-tbody" class="divide-y divide-white/5"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 3: POSTING AKUN EPEP -->
+        <div id="admin-tab-epep" class="admin-tab-content hidden space-y-6">
+            <div class="glass-card rounded-2xl p-5 sm:p-6">
+                <h3 class="font-serif text-lg font-bold text-champagne-200 mb-4" id="epep-form-title">Posting Akun Epep (Free Fire) Baru</h3>
+                <form id="admin-epep-form" onsubmit="saveAdminEpep(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <input type="hidden" id="epep-edit-id">
+                    <div>
+                        <label class="block text-xs text-zinc-400 mb-1.5">Judul Akun Epep</label>
+                        <input type="text" id="epep-title" required placeholder="Contoh: AKUN FF OLD SG2 + EVO MAX" class="w-full bg-obsidian-950 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-champagne-400 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-zinc-400 mb-1.5">Harga Jual (Rp)</label>
+                        <input type="number" id="epep-price" required min="1000" placeholder="Contoh: 85000" class="w-full bg-obsidian-950 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-champagne-400 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-zinc-400 mb-1.5">Login Akun Via</label>
+                        <select id="epep-login" class="w-full bg-obsidian-950 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-champagne-400 outline-none">
+                            <option value="Google / Gmail">Google / Gmail (Polos Aman)</option>
+                            <option value="Facebook">Facebook</option>
+                            <option value="VK">VK</option>
+                            <option value="Twitter / X">Twitter / X</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-zinc-400 mb-1.5">Rank & Level</label>
+                        <input type="text" id="epep-rank" required placeholder="Contoh: Heroic • Lv. 68" class="w-full bg-obsidian-950 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-champagne-400 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-zinc-400 mb-1.5">Status Akun</label>
+                        <select id="epep-status" class="w-full bg-obsidian-950 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-champagne-400 outline-none">
+                            <option value="Tersedia">Tersedia (Ready)</option>
+                            <option value="Terjual">Terjual (Sold Out)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-zinc-400 mb-1.5">URL Gambar / Upload Screenshot</label>
+                        <div class="flex gap-2">
+                            <input type="text" id="epep-image-url" placeholder="https://... atau upload file" class="w-full bg-obsidian-950 border border-white/15 rounded-xl px-3 py-2.5 text-xs text-white focus:border-champagne-400 outline-none">
+                            <label class="px-3 py-2.5 rounded-xl bg-champagne-400/20 border border-champagne-400/40 text-champagne-300 text-xs font-semibold cursor-pointer hover:bg-champagne-400/30 shrink-0" title="Upload Foto dari Galeri">
+                                <i class="fa-solid fa-upload"></i>
+                                <input type="file" accept="image/*" onchange="handleEpepImageUpload(event)" class="hidden">
+                            </label>
+                        </div>
+                    </div>
+                    <div class="sm:col-span-2 lg:col-span-3">
+                        <label class="block text-xs text-zinc-400 mb-1.5">Spesifikasi Lengkap (Vault, Senjata Evo, Bundle, Emote, dll)</label>
+                        <textarea id="epep-specs" rows="2" required placeholder="Contoh: SG2 Rapper Underworld, AK47 Blue Flame Draco Lv.6, Bundle Cobra, 250+ Vault, Email Sepaket..." class="w-full bg-obsidian-950 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-champagne-400 outline-none"></textarea>
+                    </div>
+                    <div class="sm:col-span-2 lg:col-span-3 flex items-center gap-3">
+                        <button type="submit" class="btn-gold px-6 py-2.5 rounded-xl text-xs">
+                            <i class="fa-solid fa-paper-plane mr-1.5"></i>Posting Akun Epep
+                        </button>
+                        <button type="button" id="cancel-epep-edit" onclick="resetEpepForm()" class="hidden px-4 py-2.5 rounded-xl text-xs bg-white/10 text-zinc-300">Batal Edit</button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="admin-epep-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </div>
+
+        <!-- TAB 4: KELOLA KODE PROMO & DISKON -->
+        <div id="admin-tab-promos" class="admin-tab-content hidden space-y-6">
+            <div class="glass-card rounded-2xl p-5 sm:p-6">
+                <h3 class="font-serif text-lg font-bold text-champagne-200 mb-1">Buat Kode Promo / Voucher Diskon</h3>
+                <p class="text-xs text-zinc-400 mb-4">Kode promo yang dibuat di sini dapat langsung dibagikan admin dan digunakan pembeli saat checkout.</p>
+                <form onsubmit="createPromoCode(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                    <div>
+                        <label class="block text-xs text-zinc-400 mb-1.5">Kode Promo</label>
+                        <input type="text" id="promo-code-input" required placeholder="Contoh: ABIGACOR" class="w-full uppercase font-mono bg-obsidian-950 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-champagne-300 focus:border-champagne-400 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-zinc-400 mb-1.5">Jenis Potongan</label>
+                        <select id="promo-type-input" class="w-full bg-obsidian-950 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-champagne-400 outline-none">
+                            <option value="percent">Persentase (%)</option>
+                            <option value="fixed">Nominal Rupiah (Rp)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-zinc-400 mb-1.5">Nilai Diskon</label>
+                        <input type="number" id="promo-value-input" required min="1" placeholder="Contoh: 10 atau 2000" class="w-full bg-obsidian-950 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-champagne-400 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-zinc-400 mb-1.5">Kuota Penggunaan</label>
+                        <input type="number" id="promo-quota-input" required min="1" value="50" class="w-full bg-obsidian-950 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-champagne-400 outline-none">
+                    </div>
+                    <div class="flex items-end">
+                        <button type="submit" class="btn-gold w-full py-2.5 px-4 rounded-xl text-xs">
+                            <i class="fa-solid fa-plus mr-1"></i>Buat Kode
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="glass-card rounded-2xl p-5 sm:p-6">
+                <h3 class="font-serif text-lg font-bold text-champagne-200 mb-4">Daftar Kode Promo Tersedia (Klik Salin untuk Dibagikan)</h3>
+                <div id="admin-promos-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </div>
+        </div>
+
+        <!-- TAB 5: JADWAL & PENGATURAN TOKO -->
+        <div id="admin-tab-schedule" class="admin-tab-content hidden">
+            <div class="glass-card rounded-2xl p-5 sm:p-6 max-w-2xl space-y-5">
+                <h3 class="font-serif text-lg font-bold text-champagne-200">Pengaturan Jadwal Operasional & Banner Toko</h3>
+                <form onsubmit="saveStoreSettings(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs text-zinc-400 mb-1.5">Status Toko Saat Ini</label>
+                        <select id="setting-store-status" class="w-full bg-obsidian-950 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-champagne-400 outline-none">
+                            <option value="auto">Otomatis Sesuai Jam Operasional</option>
+                            <option value="open">Paksa BUKA Sekarang</option>
+                            <option value="closed">Paksa TUTUP Sekarang</option>
+                        </select>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs text-zinc-400 mb-1.5">Jam Buka (WIB)</label>
+                            <input type="time" id="setting-open-time" value="08:00" class="w-full bg-obsidian-950 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-champagne-400 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-zinc-400 mb-1.5">Jam Tutup (WIB)</label>
+                            <input type="time" id="setting-close-time" value="22:00" class="w-full bg-obsidian-950 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-champagne-400 outline-none">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-zinc-400 mb-1.5">Teks Banner Pengumuman Atas</label>
+                        <input type="text" id="setting-announcement" class="w-full bg-obsidian-950 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-champagne-400 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-zinc-400 mb-1.5">Ubah Kode Akses Admin (Opsional)</label>
+                        <input type="text" id="setting-admin-code" placeholder="Biarkan kosong jika tidak ingin mengubah kode" class="w-full font-mono bg-obsidian-950 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-champagne-400 outline-none">
+                    </div>
+                    <button type="submit" class="btn-gold px-6 py-2.5 rounded-xl text-xs">
+                        <i class="fa-solid fa-floppy-disk mr-1.5"></i>Simpan Pengaturan Toko
+                    </button>
+                </form>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- FOOTER                                                                -->
+    <!-- ===================================================================== -->
+    <footer class="border-t border-champagne-400/15 bg-obsidian-950/90 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-400">
+            <div class="flex items-center gap-3">
+                <img src="https://docku.web.id/cb02ff535309.jpg" onerror="this.src='https://placehold.co/60x60/141419/d4af37?text=ABI'" alt="ABI STORE" class="w-8 h-8 rounded-full border border-champagne-400/40 object-cover">
+                <div>
+                    <span class="font-serif font-bold text-champagne-200 tracking-wide">ABI STORE</span>
+                    <p class="text-[11px] text-zinc-500">© 2026 ABI STORE. All Rights Reserved.</p>
+                </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-4">
+                <a href="https://wa.me/6289603532926" target="_blank" class="hover:text-champagne-300 transition"><i class="fa-brands fa-whatsapp mr-1 text-emerald-400"></i>089603532926</a>
+                <a href="mailto:abdilahabi4567@gmail.com" class="hover:text-champagne-300 transition"><i class="fa-regular fa-envelope mr-1 text-rosegold-400"></i>abdilahabi4567@gmail.com</a>
+                <a href="https://whatsapp.com/channel/0029VbDqw7tADTOEE2wbAK1i" target="_blank" class="hover:text-champagne-300 transition"><i class="fa-solid fa-tower-broadcast mr-1 text-champagne-400"></i>Saluran WhatsApp</a>
+                <!-- Discreet Dot Trigger for Admin Login -->
+                <button onclick="openAdminLoginModal()" aria-label="Staff Access" class="w-2.5 h-2.5 rounded-full bg-zinc-800 hover:bg-champagne-400/50 transition cursor-pointer" title="."></button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 1: DYNAMIC CHECKOUT & QRIS PAYMENT                              -->
+    <!-- ===================================================================== -->
+    <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto">
+        <div class="glass-card rounded-3xl max-w-lg w-full p-5 sm:p-7 border-champagne-400/35 relative my-auto max-h-[92vh] overflow-y-auto">
+            <button onclick="closeModal('checkout-modal')" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-zinc-300 transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <!-- Step 1: Checkout Form -->
+            <div id="checkout-step-form" class="space-y-5">
+                <div>
+                    <span id="checkout-cat-badge" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-champagne-400/15 text-champagne-300 border border-champagne-400/30">KATEGORI</span>
+                    <h3 id="checkout-item-name" class="font-serif text-xl font-bold text-white mt-1.5">Nama Paket</h3>
+                    <p id="checkout-item-desc" class="text-xs text-zinc-400 mt-0.5">Deskripsi layanan</p>
+                </div>
+
+                <!-- Category Specific Warning / Instruction -->
+                <div id="checkout-category-notice" class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-xs leading-relaxed"></div>
+
+                <!-- Dynamic Buyer Inputs -->
+                <form id="checkout-form" onsubmit="processCheckoutOrder(event)" class="space-y-4">
+                    <div id="dynamic-checkout-fields" class="space-y-3.5"></div>
+
+                    <!-- Promo Code Input -->
+                    <div class="pt-1">
+                        <label class="block text-xs text-zinc-400 mb-1.5">Punya Kode Promo?</label>
+                        <div class="flex gap-2">
+                            <input type="text" id="checkout-promo-code" placeholder="Masukkan kode promo..." class="flex-1 uppercase font-mono bg-obsidian-950 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-champagne-200 focus:border-champagne-400 outline-none">
+                            <button type="button" onclick="applyPromoCode()" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-champagne-400/20 hover:bg-champagne-400/30 text-champagne-300 border border-champagne-400/40 transition">
+                                Terapkan
+                            </button>
+                        </div>
+                        <p id="promo-feedback-msg" class="text-[11px] mt-1.5 hidden"></p>
+                    </div>
+
+                    <!-- Price Summary -->
+                    <div class="bg-obsidian-950/90 border border-white/10 rounded-2xl p-4 space-y-2 text-xs">
+                        <div class="flex justify-between text-zinc-400">
+                            <span>Harga Layanan</span>
+                            <span id="summary-subtotal" class="font-mono text-zinc-200">Rp 0</span>
+                        </div>
+                        <div id="summary-discount-row" class="hidden justify-between text-emerald-400">
+                            <span>Diskon Promo (<span id="summary-promo-label"></span>)</span>
+                            <span id="summary-discount" class="font-mono">- Rp 0</span>
+                        </div>
+                        <div class="border-t border-white/10 pt-2 flex justify-between items-center text-sm font-bold">
+                            <span class="text-champagne-200">Total Pembayaran</span>
+                            <span id="summary-total" class="font-mono text-lg text-champagne-400">Rp 0</span>
+                        </div>
+                    </div>
+
+                    <!-- QRIS Preview & Zoom -->
+                    <div class="bg-obsidian-950/90 border border-champagne-400/25 rounded-2xl p-4 text-center space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-semibold text-champagne-200"><i class="fa-solid fa-qrcode mr-1.5 text-champagne-400"></i>Scan QRIS Pembayaran</span>
+                            <button type="button" onclick="openQrisModal()" class="text-[11px] text-champagne-400 hover:underline flex items-center gap-1">
+                                <i class="fa-solid fa-magnifying-glass-plus"></i> Perbesar QRIS
+                            </button>
+                        </div>
+                        <div onclick="openQrisModal()" class="cursor-zoom-in mx-auto w-44 h-44 bg-white p-2 rounded-xl overflow-hidden shadow-inner">
+                            <img src="https://c.termai.cc/i146/x8w.jpg" 
+                                 onerror="this.src='https://placehold.co/300x300/ffffff/000000?text=QRIS+ABI+STORE'"
+                                 alt="QRIS ABI STORE" class="w-full h-full object-contain">
+                        </div>
+                        <p class="text-[11px] text-zinc-400">Silakan scan & transfer sesuai <strong class="text-white">Total Pembayaran</strong> di atas, lalu klik tombol konfirmasi di bawah.</p>
+                    </div>
+
+                    <button type="submit" class="btn-gold w-full py-3.5 rounded-xl text-sm flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-check-circle"></i>
+                        <span>Saya Sudah Bayar & Buat Pesanan</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Step 2: Order Receipt & Direct Admin Confirmation (WA & Email) -->
+            <div id="checkout-step-success" class="hidden space-y-5 text-center">
+                <div class="w-16 h-16 rounded-full bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 text-2xl mx-auto">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+                <div>
+                    <h3 class="font-serif text-xl font-bold text-white">Pesanan Berhasil Dicatat!</h3>
+                    <p class="text-xs text-zinc-400 mt-1">ID Transaksi Anda: <span id="receipt-order-id" class="font-mono font-bold text-champagne-300">ABI-0000</span></p>
+                </div>
+
+                <div id="receipt-details-box" class="bg-obsidian-950/90 border border-white/10 rounded-2xl p-4 text-left text-xs space-y-2"></div>
+
+                <div class="p-3 rounded-xl bg-champagne-400/10 border border-champagne-400/30 text-champagne-200 text-xs">
+                    Wajib kirim bukti pembayaran & konfirmasi ke Admin agar pesanan segera diproses!
+                </div>
+
+                <div class="space-y-2.5">
+                    <a id="receipt-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-lg transition">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>Konfirmasi via WhatsApp Admin</span>
+                    </a>
+                    <a id="receipt-email-btn" href="#" class="w-full py-3 px-4 rounded-xl bg-champagne-400/20 hover:bg-champagne-400/30 text-champagne-200 border border-champagne-400/40 font-bold text-xs flex items-center justify-center gap-2 transition">
+                        <i class="fa-solid fa-envelope text-sm"></i>
+                        <span>Kirim Detail via Email Admin (Jasteb / Reseller)</span>
+                    </a>
+                    <button onclick="closeModal('checkout-modal'); openBuyerDashboard();" class="w-full py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-300 text-xs font-semibold transition">
+                        Lihat di Dashboard Pembeli
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 2: QRIS ZOOM LIGHTBOX                                           -->
+    <!-- ===================================================================== -->
+    <div id="qris-zoom-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md" onclick="closeModal('qris-zoom-modal')">
+        <div class="glass-card rounded-3xl max-w-sm w-full p-6 border-champagne-400/40 text-center space-y-4" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between">
+                <h4 class="font-serif font-bold text-champagne-200">QRIS Resmi ABI STORE</h4>
+                <button onclick="closeModal('qris-zoom-modal')" class="w-8 h-8 rounded-full bg-white/10 text-zinc-300 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="bg-white p-3 rounded-2xl shadow-xl">
+                <img src="https://c.termai.cc/i146/x8w.jpg" onerror="this.src='https://placehold.co/400x400/ffffff/000000?text=QRIS+ABI+STORE'" alt="QRIS Zoom" class="w-full h-auto rounded-lg">
+            </div>
+            <p class="text-xs text-zinc-400">Mendukung Dana, OVO, GoPay, ShopeePay, LinkAja & Mobile Banking.</p>
+            <a href="https://c.termai.cc/i146/x8w.jpg" target="_blank" download="QRIS-ABI-STORE.jpg" class="btn-gold w-full py-2.5 rounded-xl text-xs inline-flex items-center justify-center gap-2">
+                <i class="fa-solid fa-download"></i> Buka / Simpan Gambar QRIS
+            </a>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 3: BUYER DASHBOARD (RIWAYAT & STATUS PESANAN PEMBELI)           -->
+    <!-- ===================================================================== -->
+    <div id="buyer-dashboard-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto">
+        <div class="glass-card rounded-3xl max-w-2xl w-full p-5 sm:p-7 border-champagne-400/35 relative my-auto max-h-[90vh] flex flex-col">
+            <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-champagne-400/15 border border-champagne-400/35 flex items-center justify-center text-champagne-400">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-serif text-lg sm:text-xl font-bold text-white">Dashboard Pembeli</h3>
+                        <p class="text-xs text-zinc-400">Pantau status pesanan & kirim ulang konfirmasi ke Admin</p>
+                    </div>
+                </div>
+                <button onclick="closeModal('buyer-dashboard-modal')" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-zinc-300">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Filter by Buyer Email / WhatsApp -->
+            <div class="py-4 border-b border-white/10">
+                <div class="flex flex-col sm:flex-row gap-2">
+                    <input type="text" id="buyer-search-input" oninput="renderBuyerOrders()" placeholder="Cari berdasarkan ID Transaksi, Email, atau No WhatsApp Anda..." class="flex-1 bg-obsidian-950 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-champagne-400 outline-none">
+                </div>
+            </div>
+
+            <!-- Buyer Orders List -->
+            <div id="buyer-orders-container" class="py-4 space-y-3 overflow-y-auto flex-1 pr-1"></div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 4: HIDDEN ADMIN AUTHENTICATION                                  -->
+    <!-- ===================================================================== -->
+    <div id="admin-login-modal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+        <div class="glass-card rounded-3xl max-w-sm w-full p-6 border-champagne-400/40 space-y-5 relative">
+            <button onclick="closeModal('admin-login-modal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 text-zinc-400 hover:text-white flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="text-center space-y-2">
+                <div class="w-12 h-12 rounded-2xl bg-champagne-400/15 border border-champagne-400/40 flex items-center justify-center text-champagne-400 text-xl mx-auto">
+                    <i class="fa-solid fa-key"></i>
+                </div>
+                <h3 class="font-serif text-lg font-bold text-white">Verifikasi Akses</h3>
+                <p class="text-xs text-zinc-400">Masukkan kode otorisasi untuk membuka kontrol pengelola.</p>
+            </div>
+            <form onsubmit="verifyAdminAccess(event)" class="space-y-4">
+                <input type="password" id="admin-passcode-input" required placeholder="••••••••••••" class="w-full text-center tracking-widest font-mono bg-obsidian-950 border border-white/15 rounded-xl px-4 py-3 text-sm text-champagne-300 focus:border-champagne-400 outline-none">
+                <button type="submit" class="btn-gold w-full py-3 rounded-xl text-xs">
+                    Masuk ke Panel Kontrol
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT APPLICATION LOGIC                                          -->
+    <!-- ===================================================================== -->
+    <script>
+        // =====================================================================
+        // 1. CONSTANTS & DEFAULT DATA
+        // =====================================================================
+        const STORE_CONFIG = {
+            adminWa: '6289603532926',
+            adminWaDisplay: '089603532926',
+            adminEmail: 'abdilahabi4567@gmail.com',
+            qrisUrl: 'https://c.termai.cc/i146/x8w.jpg',
+            logoUrl: 'https://docku.web.id/cb02ff535309.jpg',
+            channelUrl: 'https://whatsapp.com/channel/0029VbDqw7tADTOEE2wbAK1i'
+        };
+
+        const DEFAULT_PRODUCTS = [
+            // 1. JASA ORDER JASTEB
+            { id: 'jst-1', category: 'Jasteb', name: '50 RESS', price: 2000, available: true, desc: 'Paket hemat tebar 50 ress siap masuk email Anda.' },
+            { id: 'jst-2', category: 'Jasteb', name: '80 RESS', price: 4000, available: true, desc: 'Paket tebar 80 ress proses cepat via admin.' },
+            { id: 'jst-3', category: 'Jasteb', name: '100 RESS', price: 5000, available: true, desc: 'Paket favorit 100 ress peluang hasil lebih luas.' },
+            { id: 'jst-4', category: 'Jasteb', name: '120 RESS', price: 7000, available: true, desc: 'Paket tebar 120 ress cocok untuk pemburu akun.' },
+            { id: 'jst-5', category: 'Jasteb', name: '150 RESS', price: 9000, available: true, desc: 'Paket tebar 150 ress distribusi maksimal.' },
+            { id: 'jst-6', category: 'Jasteb', name: '170 RESS', price: 10000, available: true, desc: 'Paket Sultan 170 ress potensi hasil melimpah.' },
+
+            // 2. RESELLER JASTEB
+            { id: 'rsl-1', category: 'Reseller', name: 'RESELLER JASTEB 5.000', price: 5000, available: true, desc: 'Akses Reseller Jasteb + Panel Jasteb siap pakai untuk mulai open jasa sendiri.' },
+            { id: 'rsl-2', category: 'Reseller', name: 'RESELLER JASTEB 10.000', price: 10000, available: true, desc: 'Paket Reseller Jasteb VIP + Panel Prioritas & bimbingan siap balik modal.' },
+
+            // 3. PAID PROMOTED GRUP
+            { id: 'ppg-1', category: 'PP Grup', name: '15 MEMBER', price: 5000, available: true, desc: 'Promosi grup WhatsApp Anda hingga masuk ±15 member aktif.' },
+            { id: 'ppg-2', category: 'PP Grup', name: '25 MEMBER', price: 10000, available: true, desc: 'Promosi grup WhatsApp Anda hingga masuk ±25 member.' },
+            { id: 'ppg-3', category: 'PP Grup', name: '30 MEMBER', price: 15000, available: true, desc: 'Promosi grup intensif target ±30 member baru.' },
+            { id: 'ppg-4', category: 'PP Grup', name: '35 MEMBER', price: 20000, available: true, desc: 'Paket maksimal PP Grup target ±35 member.' },
+
+            // 4. JASA BUG WA (BELUM TERSEDIA)
+            { id: 'bug-1', category: 'Bug WA', name: 'JASA BUG WHATSAPP', price: 10000, available: false, desc: 'Layanan Bug WhatsApp sementara belum tersedia / dalam pemeliharaan.' }
+        ];
+
+        const DEFAULT_EPEP_ACCOUNTS = [
+            {
+                id: 'ff-101',
+                title: 'AKUN FF OLD SG2 RAPPER + AK DRACO',
+                price: 85000,
+                login: 'Google / Gmail',
+                rank: 'Heroic • Lv. 67',
+                status: 'Tersedia',
+                image: 'https://placehold.co/600x360/14141d/d4af37?text=FF+SULTAN+SG2+%26+EVO',
+                specs: 'SG2 Rapper Underworld, AK47 Blue Flame Draco Lv.5, Bundle Cobra & Street Boy, Vault 240+, Login Gmail Polos Aman 100%.'
+            },
+            {
+                id: 'ff-102',
+                title: 'AKUN FF SPEK TURNAMEN + BUNDLE ELITE',
+                price: 55000,
+                login: 'Facebook',
+                rank: 'Diamond IV • Lv. 59',
+                status: 'Tersedia',
+                image: 'https://placehold.co/600x360/18131a/eabfb9?text=FF+SPEK+TURNAMEN',
+                specs: 'MP40 Predatory Cobra, Scar Megalodon, Emote Kursi & Bendera, Tas & Parasut Old, Data Lengkap Siap Rebind.'
+            }
+        ];
+
+        const DEFAULT_PROMOS = [
+            { code: 'ABISTORE', type: 'percent', value: 10, quota: 100, used: 0 },
+            { code: 'HEMAT1K', type: 'fixed', value: 1000, quota: 50, used: 0 }
+        ];
+
+        const DEFAULT_SETTINGS = {
+            mode: 'auto', // 'auto' | 'open' | 'closed'
+            openTime: '08:00',
+            closeTime: '22:00',
+            announcement: '✨ Selamat datang di ABI STORE — Layanan Digital & Akun Gaming Terpercaya. Gunakan kode promo saat checkout!',
+            adminCode: 'ABISTORE2026'
+        };
+
+        // =====================================================================
+        // 2. STATE MANAGEMENT (LOCALSTORAGE)
+        // =====================================================================
+        let state = {
+            products: JSON.parse(localStorage.getItem('abi_products')) || DEFAULT_PRODUCTS,
+            epepAccounts: JSON.parse(localStorage.getItem('abi_epep')) || DEFAULT_EPEP_ACCOUNTS,
+            promos: JSON.parse(localStorage.getItem('abi_promos')) || DEFAULT_PROMOS,
+            orders: JSON.parse(localStorage.getItem('abi_orders')) || [],
+            settings: JSON.parse(localStorage.getItem('abi_settings')) || DEFAULT_SETTINGS,
+            activeCategory: 'ALL',
+            isAdminAuthenticated: sessionStorage.getItem('abi_admin_auth') === 'true',
+            isAdminViewOpen: false,
+            checkoutItem: null,
+            appliedPromo: null
+        };
+
+        function saveState() {
+            localStorage.setItem('abi_products', JSON.stringify(state.products));
+            localStorage.setItem('abi_epep', JSON.stringify(state.epepAccounts));
+            localStorage.setItem('abi_promos', JSON.stringify(state.promos));
+            localStorage.setItem('abi_orders', JSON.stringify(state.orders));
+            localStorage.setItem('abi_settings', JSON.stringify(state.settings));
+            updateBuyerBadge();
+        }
+
+        // =====================================================================
+        // 3. UTILITY FUNCTIONS
+        // =====================================================================
+        function formatRupiah(num) {
+            return 'Rp ' + Number(num || 0).toLocaleString('id-ID');
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = {
+                success: 'border-emerald-500/40 bg-obsidian-900/95 text-emerald-300',
+                error: 'border-rose-500/40 bg-obsidian-900/95 text-rose-300',
+                info: 'border-champagne-400/40 bg-obsidian-900/95 text-champagne-200'
+            };
+            const icons = {
+                success: 'fa-circle-check text-emerald-400',
+                error: 'fa-circle-exclamation text-rose-400',
+                info: 'fa-crown text-champagne-400'
+            };
+            toast.className = `pointer-events-auto glass-card rounded-xl px-4 py-3 border ${colors[type]} text-xs font-medium flex items-center gap-2.5 shadow-2xl transition-all duration-300`;
+            toast.innerHTML = `<i class="fa-solid ${icons[type]} text-sm"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(20px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        function openModal(id) {
+            const el = document.getElementById(id);
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+        }
+
+        function closeModal(id) {
+            const el = document.getElementById(id);
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+        }
+
+        function copyTextToClipboard(text, label = 'Teks') {
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast(`${label} "${text}" berhasil disalin!`, 'info');
+        }
+
+        // =====================================================================
+        // 4. STORE SCHEDULE & STATUS CHECKER
+        // =====================================================================
+        function evaluateStoreStatus() {
+            const { mode, openTime, closeTime, announcement } = state.settings;
+            document.getElementById('announcement-text').textContent = announcement;
+            document.getElementById('header-store-hours').textContent = `(${openTime} - ${closeTime} WIB)`;
+            document.getElementById('hero-schedule-display').textContent = `${openTime} - ${closeTime} WIB`;
+            document.getElementById('closed-hours-text').textContent = `${openTime} - ${closeTime} WIB`;
+
+            let isOpen = true;
+            if (mode === 'open') {
+                isOpen = true;
+            } else if (mode === 'closed') {
+                isOpen = false;
+            } else {
+                const now = new Date();
+                const currentMinutes = now.getHours() * 60 + now.getMinutes();
+                const [openH, openM] = openTime.split(':').map(Number);
+                const [closeH, closeM] = closeTime.split(':').map(Number);
+                const openMinutes = openH * 60 + openM;
+                const closeMinutes = closeH * 60 + closeM;
+                isOpen = currentMinutes >= openMinutes && currentMinutes <= closeMinutes;
+            }
+
+            const statusContainer = document.getElementById('header-store-status');
+            const closedBanner = document.getElementById('closed-store-warning');
+
+            if (isOpen) {
+                statusContainer.innerHTML = `
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span class="text-emerald-300 font-semibold">Buka</span>
+                    <span class="text-zinc-500 text-[11px]">(${openTime} - ${closeTime} WIB)</span>
+                `;
+                closedBanner.classList.add('hidden');
+            } else {
+                statusContainer.innerHTML = `
+                    <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+                    <span class="text-rose-400 font-semibold">Tutup</span>
+                    <span class="text-zinc-500 text-[11px]">(${openTime} - ${closeTime} WIB)</span>
+                `;
+                closedBanner.classList.remove('hidden');
+            }
+        }
+
+        // =====================================================================
+        // 5. CATALOG RENDERING
+        // =====================================================================
+        function filterCategory(cat) {
+            state.activeCategory = cat;
+            document.querySelectorAll('.cat-pill').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.className = 'cat-pill active px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap border transition bg-champagne-400 text-obsidian-950 border-champagne-400';
+                } else {
+                    btn.className = 'cat-pill px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap border border-white/10 bg-obsidian-850 text-zinc-300 hover:border-champagne-400/40 transition';
+                }
+            });
+            renderCatalog();
+        }
+
+        function renderCatalog() {
+            const container = document.getElementById('catalog-container');
+            container.innerHTML = '';
+            const cat = state.activeCategory;
+
+            // Section 1: JASA ORDER JASTEB
+            if (cat === 'ALL' || cat === 'Jasteb') {
+                const items = state.products.filter(p => p.category === 'Jasteb');
+                container.innerHTML += `
+                    <div class="space-y-4">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-champagne-400/20 pb-3">
+                            <div>
+                                <h4 class="font-serif text-xl font-bold text-white flex items-center gap-2">
+                                    <span class="text-champagne-400">⚡</span> Jasa Order Jasteb
+                                </h4>
+                                <p class="text-xs text-zinc-400 mt-0.5">Setelah bertransaksi & membayar, wajib kirim Email agar langsung diproses Admin.</p>
+                            </div>
+                        </div>
+
+                        <!-- Mandatory Jasteb Disclaimer -->
+                        <div class="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-400/35 flex items-start sm:items-center gap-3 text-amber-200 text-xs">
+                            <i class="fa-solid fa-triangle-exclamation text-amber-400 text-base shrink-0 mt-0.5 sm:mt-0"></i>
+                            <span class="font-semibold tracking-wide">⚠️ JASTEB ITU ADALAH JASA TEBAR DAN KINERJANYA ITU ADALAH HOKI-HOKIAN.</span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                            ${items.map(item => renderServiceCard(item, 'fa-bolt', 'Kirim Email')).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Section 2: RESELLER JASTEB
+            if (cat === 'ALL' || cat === 'Reseller') {
+                const items = state.products.filter(p => p.category === 'Reseller');
+                container.innerHTML += `
+                    <div class="space-y-4">
+                        <div class="border-b border-champagne-400/20 pb-3">
+                            <h4 class="font-serif text-xl font-bold text-white flex items-center gap-2">
+                                <span class="text-champagne-400">👑</span> Reseller Jasteb
+                            </h4>
+                            <p class="text-xs text-zinc-400 mt-0.5">Menggunakan Send Email & Nomor WhatsApp untuk konfirmasi pembayaran ke Admin.</p>
+                        </div>
+
+                        <!-- Benefit Reseller Card -->
+                        <div class="glass-card rounded-2xl p-5 border-champagne-400/30 bg-gradient-to-r from-champagne-400/10 via-obsidian-900 to-rosegold-500/10">
+                            <h5 class="text-xs font-bold uppercase tracking-wider text-champagne-300 mb-3 flex items-center gap-2">
+                                <i class="fa-solid fa-gem"></i> Benefit Eksklusif Reseller Jasteb
+                            </h5>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs text-zinc-200">
+                                <div class="flex items-center gap-2"><i class="fa-solid fa-check text-champagne-400"></i> Bisa open jasa order Jasteb</div>
+                                <div class="flex items-center gap-2"><i class="fa-solid fa-check text-champagne-400"></i> Mendapatkan panel Jasteb</div>
+                                <div class="flex items-center gap-2"><i class="fa-solid fa-check text-champagne-400"></i> Bukain sendiri juga bisa</div>
+                                <div class="flex items-center gap-2"><i class="fa-solid fa-check text-champagne-400"></i> Pasti balmond jika konsisten</div>
+                                <div class="flex items-center gap-2"><i class="fa-solid fa-check text-champagne-400"></i> Bisa jual se-Gmail</div>
+                                <div class="flex items-center gap-2"><i class="fa-solid fa-check text-champagne-400"></i> Bisa jual unchek</div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            ${items.map(item => renderServiceCard(item, 'fa-crown', 'Email & WhatsApp')).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Section 3: PAID PROMOTED GRUP
+            if (cat === 'ALL' || cat === 'PP Grup') {
+                const items = state.products.filter(p => p.category === 'PP Grup');
+                container.innerHTML += `
+                    <div class="space-y-4">
+                        <div class="border-b border-champagne-400/20 pb-3">
+                            <h4 class="font-serif text-xl font-bold text-white flex items-center gap-2">
+                                <span class="text-champagne-400">📢</span> Paid Promoted Grup (Jasa PP Grup)
+                            </h4>
+                            <p class="text-xs text-zinc-400 mt-0.5">Jika sudah melakukan pembayaran, wajib kirim Link Grup (GB) & Nomor HP.</p>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                            ${items.map(item => renderServiceCard(item, 'fa-users', 'Link GB & No HP')).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Section 4: ETALASE AKUN EPEP (FREE FIRE)
+            if (cat === 'ALL' || cat === 'Akun Epep') {
+                container.innerHTML += `
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between border-b border-champagne-400/20 pb-3">
+                            <div>
+                                <h4 class="font-serif text-xl font-bold text-white flex items-center gap-2">
+                                    <span class="text-rosegold-400">🔥</span> Etalase Akun Epep (Free Fire)
+                                </h4>
+                                <p class="text-xs text-zinc-400 mt-0.5">Akun pilihan aman, siap pakai, dan bergaransi sesuai spesifikasi.</p>
+                            </div>
+                            <span class="text-xs font-mono text-champagne-300 bg-champagne-400/10 border border-champagne-400/30 px-3 py-1 rounded-full">
+                                ${state.epepAccounts.filter(a => a.status === 'Tersedia').length} Akun Ready
+                            </span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                            ${state.epepAccounts.map(acc => renderEpepCard(acc)).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Section 5: JASA BUG WA
+            if (cat === 'ALL' || cat === 'Bug WA') {
+                const items = state.products.filter(p => p.category === 'Bug WA');
+                container.innerHTML += `
+                    <div class="space-y-4">
+                        <div class="border-b border-champagne-400/20 pb-3">
+                            <h4 class="font-serif text-xl font-bold text-white flex items-center gap-2">
+                                <span class="text-zinc-400">🛡️</span> Jasa Bug WhatsApp
+                            </h4>
+                            <p class="text-xs text-zinc-400 mt-0.5">Syarat saat tersedia: Sediakan Nomor Anda beserta Nomor Target.</p>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            ${items.map(item => renderServiceCard(item, 'fa-bug', 'No Anda & No Target')).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function renderServiceCard(item, iconClass, reqHint) {
+            const isAvailable = item.available !== false;
+            return `
+                <div class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4 ${!isAvailable ? 'opacity-75' : ''}">
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-champagne-400/10 text-champagne-300 border border-champagne-400/25">
+                                <i class="fa-solid ${iconClass}"></i> ${item.category}
+                            </span>
+                            ${isAvailable 
+                                ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">TERSEDIA</span>`
+                                : `<span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/35">BELUM TERSEDIA</span>`
+                            }
+                        </div>
+                        <h5 class="font-serif text-lg font-bold text-white">${item.name}</h5>
+                        <p class="text-xs text-zinc-400 leading-relaxed">${item.desc || 'Layanan cepat & aman dari ABI STORE.'}</p>
+                    </div>
+
+                    <div class="pt-3 border-t border-white/10 space-y-3">
+                        <div class="flex items-end justify-between">
+                            <div>
+                                <span class="text-[10px] uppercase tracking-wider text-zinc-500 block">Harga Paket</span>
+                                <span class="font-mono text-xl font-bold text-champagne-300">${formatRupiah(item.price)}</span>
+                            </div>
+                            <span class="text-[11px] text-zinc-400"><i class="fa-solid fa-circle-info text-champagne-400 mr-1"></i>${reqHint}</span>
+                        </div>
+                        <button onclick="openCheckout('${item.id}', 'service')" ${!isAvailable ? 'disabled' : ''}
+                                class="btn-gold w-full py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-2">
+                            ${isAvailable 
+                                ? `<i class="fa-solid fa-bag-shopping"></i><span>Order Sekarang</span>`
+                                : `<i class="fa-solid fa-lock"></i><span>Belum Tersedia</span>`
+                            }
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderEpepCard(acc) {
+            const isReady = acc.status === 'Tersedia';
+            return `
+                <div class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-48 bg-obsidian-950 overflow-hidden">
+                            <img src="${acc.image}" onerror="this.src='https://placehold.co/600x360/14141d/d4af37?text=AKUN+EPEP+ABI+STORE'" alt="${acc.title}" class="w-full h-full object-cover transition duration-500 hover:scale-105">
+                            <div class="absolute top-3 left-3">
+                                <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase backdrop-blur-md ${isReady ? 'bg-emerald-500/80 text-white' : 'bg-rose-600/85 text-white'}">
+                                    ${isReady ? '● READY' : '✕ SOLD OUT'}
+                                </span>
+                            </div>
+                            <div class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-black/75 backdrop-blur-md border border-champagne-400/30 text-[11px] font-mono text-champagne-200">
+                                ${acc.rank}
+                            </div>
+                        </div>
+
+                        <div class="p-5 space-y-2.5">
+                            <div class="flex items-center justify-between text-[11px] text-rosegold-300 font-semibold">
+                                <span><i class="fa-solid fa-shield-halved mr-1"></i>Login: ${acc.login}</span>
+                                <span class="font-mono text-zinc-400">#${acc.id.toUpperCase()}</span>
+                            </div>
+                            <h5 class="font-serif text-base font-bold text-white leading-snug">${acc.title}</h5>
+                            <p class="text-xs text-zinc-400 leading-relaxed">${acc.specs}</p>
+                        </div>
+                    </div>
+
+                    <div class="px-5 pb-5 pt-3 border-t border-white/10 flex items-center justify-between gap-3">
+                        <div>
+                            <span class="text-[10px] text-zinc-500 block">Harga Akun</span>
+                            <span class="font-mono text-lg font-bold text-champagne-300">${formatRupiah(acc.price)}</span>
+                        </div>
+                        <button onclick="openCheckout('${acc.id}', 'epep')" ${!isReady ? 'disabled' : ''}
+                                class="btn-gold px-4 py-2.5 rounded-xl text-xs flex items-center gap-1.5">
+                            ${isReady ? '<i class="fa-solid fa-cart-plus"></i><span>Beli Akun</span>' : '<span>Terjual</span>'}
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // =====================================================================
+        // 6. DYNAMIC CHECKOUT, PROMO CODE & QRIS LOGIC
+        // =====================================================================
+        function openCheckout(itemId, type) {
+            let itemObj = null;
+            if (type === 'service') {
+                const prod = state.products.find(p => p.id === itemId);
+                if (!prod || !prod.available) return;
+                itemObj = { ...prod, itemType: 'service' };
+            } else {
+                const acc = state.epepAccounts.find(a => a.id === itemId);
+                if (!acc || acc.status !== 'Tersedia') return;
+                itemObj = {
+                    id: acc.id,
+                    category: 'Akun Epep',
+                    name: acc.title,
+                    price: acc.price,
+                    desc: `${acc.rank} • Login ${acc.login}`,
+                    itemType: 'epep'
+                };
+            }
+
+            state.checkoutItem = itemObj;
+            state.appliedPromo = null;
+
+            // Reset UI to Step 1
+            document.getElementById('checkout-step-form').classList.remove('hidden');
+            document.getElementById('checkout-step-success').classList.add('hidden');
+            document.getElementById('checkout-promo-code').value = '';
+            document.getElementById('promo-feedback-msg').classList.add('hidden');
+
+            document.getElementById('checkout-cat-badge').textContent = itemObj.category;
+            document.getElementById('checkout-item-name').textContent = itemObj.name;
+            document.getElementById('checkout-item-desc').textContent = itemObj.desc;
+
+            // Render Category Specific Notice & Input Fields
+            const noticeEl = document.getElementById('checkout-category-notice');
+            const fieldsEl = document.getElementById('dynamic-checkout-fields');
+
+            if (itemObj.category === 'Jasteb') {
+                noticeEl.innerHTML = `<strong>⚠️ CATATAN PENTING:</strong> Jasteb adalah jasa tebar dan kinerjanya adalah hoki-hokian. Sesudah bertransaksi & membayar wajib mengirim <strong>Email</strong> agar langsung diproses Admin.`;
+                fieldsEl.innerHTML = `
+                    <div>
+                        <label class="block text-xs font-semibold text-champagne-200 mb-1.5">Alamat Email Tujuan Jasteb <span class="text-rose-400">*</span></label>
+                        <input type="email" id="input-buyer-email" required placeholder="contoh@gmail.com" class="w-full bg-obsidian-950 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-champagne-400 outline-none">
+                    </div>
+                `;
+            } else if (itemObj.category === 'Reseller') {
+                noticeEl.innerHTML = `<strong>👑 INFO RESELLER:</strong> Masukkan <strong>Email</strong> dan <strong>Nomor WhatsApp</strong> aktif Anda untuk pengiriman akses Panel Reseller Jasteb setelah pembayaran dikonfirmasi.`;
+                fieldsEl.innerHTML = `
+                    <div>
+                        <label class="block text-xs font-semibold text-champagne-200 mb-1.5">Email Aktif Pembeli <span class="text-rose-400">*</span></label>
+                        <input type="email" id="input-buyer-email" required placeholder="contoh@gmail.com" class="w-full bg-obsidian-950 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-champagne-400 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-champagne-200 mb-1.5">Nomor WhatsApp Aktif <span class="text-rose-400">*</span></label>
+                        <input type="tel" id="input-buyer-wa" required placeholder="08xxxxxxxxxx" class="w-full bg-obsidian-950 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-champagne-400 outline-none">
+                    </div>
+                `;
+            } else if (itemObj.category === 'PP Grup') {
+                noticeEl.innerHTML = `<strong>📢 INFO PAID PROMOTE:</strong> Jika sudah melakukan pembayaran, wajib menyertakan <strong>Link Grup (GB)</strong> yang akan dipromosikan beserta <strong>Nomor HP/WhatsApp</strong> Anda.`;
+                fieldsEl.innerHTML = `
+                    <div>
+                        <label class="block text-xs font-semibold text-champagne-200 mb-1.5">Link Grup WhatsApp (Link GB) <span class="text-rose-400">*</span></label>
+                        <input type="url" id="input-buyer-gb" required placeholder="https://chat.whatsapp.com/..." class="w-full bg-obsidian-950 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-champagne-400 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-champagne-200 mb-1.5">Nomor HP / WhatsApp <span class="text-rose-400">*</span></label>
+                        <input type="tel" id="input-buyer-wa" required placeholder="08xxxxxxxxxx" class="w-full bg-obsidian-950 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-champagne-400 outline-none">
+                    </div>
+                `;
+            } else if (itemObj.category === 'Bug WA') {
+                noticeEl.innerHTML = `<strong>🛡️ INFO BUG WHATSAPP:</strong> Sediakan <strong>Nomor Anda</strong> beserta <strong>Nomor Target</strong> dengan format awalan 62 / 08.`;
+                fieldsEl.innerHTML = `
+                    <div>
+                        <label class="block text-xs font-semibold text-champagne-200 mb-1.5">Nomor WhatsApp Anda <span class="text-rose-400">*</span></label>
+                        <input type="tel" id="input-buyer-wa" required placeholder="08xxxxxxxxxx" class="w-full bg-obsidian-950 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-champagne-400 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-champagne-200 mb-1.5">Nomor Target <span class="text-rose-400">*</span></label>
+                        <input type="tel" id="input-target-wa" required placeholder="628xxxxxxxxxx" class="w-full bg-obsidian-950 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-champagne-400 outline-none">
+                    </div>
+                `;
+            } else {
+                // Akun Epep
+                noticeEl.innerHTML = `<strong>🔥 PEMBELIAN AKUN EPEP:</strong> Data akun (Email/Login & Password) akan dikirimkan langsung oleh Admin setelah pembayaran QRIS dikonfirmasi.`;
+                fieldsEl.innerHTML = `
+                    <div>
+                        <label class="block text-xs font-semibold text-champagne-200 mb-1.5">Nomor WhatsApp Penerima Data Akun <span class="text-rose-400">*</span></label>
+                        <input type="tel" id="input-buyer-wa" required placeholder="08xxxxxxxxxx" class="w-full bg-obsidian-950 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-champagne-400 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-champagne-200 mb-1.5">Email Pembeli <span class="text-rose-400">*</span></label>
+                        <input type="email" id="input-buyer-email" required placeholder="contoh@gmail.com" class="w-full bg-obsidian-950 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-champagne-400 outline-none">
+                    </div>
+                `;
+            }
+
+            updateCheckoutSummary();
+            openModal('checkout-modal');
+        }
+
+        function applyPromoCode() {
+            const codeInput = document.getElementById('checkout-promo-code').value.trim().toUpperCase();
+            const feedback = document.getElementById('promo-feedback-msg');
+            feedback.classList.remove('hidden', 'text-emerald-400', 'text-rose-400');
+
+            if (!codeInput) {
+                state.appliedPromo = null;
+                feedback.textContent = 'Masukkan kode promo terlebih dahulu.';
+                feedback.classList.add('text-rose-400');
+                updateCheckoutSummary();
+                return;
+            }
+
+            const found = state.promos.find(p => p.code.toUpperCase() === codeInput);
+            if (!found) {
+                state.appliedPromo = null;
+                feedback.textContent = 'Kode promo tidak ditemukan atau sudah tidak berlaku.';
+                feedback.classList.add('text-rose-400');
+            } else if (found.used >= found.quota) {
+                state.appliedPromo = null;
+                feedback.textContent = 'Kuota kode promo ini sudah habis.';
+                feedback.classList.add('text-rose-400');
+            } else {
+                state.appliedPromo = found;
+                const descDisc = found.type === 'percent' ? `${found.value}%` : formatRupiah(found.value);
+                feedback.textContent = `Kode "${found.code}" berhasil diterapkan! Hemat ${descDisc}.`;
+                feedback.classList.add('text-emerald-400');
+            }
+            updateCheckoutSummary();
+        }
+
+        function updateCheckoutSummary() {
+            if (!state.checkoutItem) return;
+            const subtotal = state.checkoutItem.price;
+            let discount = 0;
+
+            if (state.appliedPromo) {
+                if (state.appliedPromo.type === 'percent') {
+                    discount = Math.round((subtotal * state.appliedPromo.value) / 100);
+                } else {
+                    discount = Math.min(subtotal, state.appliedPromo.value);
+                }
+            }
+
+            const total = Math.max(0, subtotal - discount);
+            document.getElementById('summary-subtotal').textContent = formatRupiah(subtotal);
+            document.getElementById('summary-total').textContent = formatRupiah(total);
+
+            const discRow = document.getElementById('summary-discount-row');
+            if (discount > 0 && state.appliedPromo) {
+                discRow.classList.remove('hidden');
+                discRow.classList.add('flex');
+                document.getElementById('summary-promo-label').textContent = state.appliedPromo.code;
+                document.getElementById('summary-discount').textContent = `- ${formatRupiah(discount)}`;
+            } else {
+                discRow.classList.add('hidden');
+                discRow.classList.remove('flex');
+            }
+        }
+
+        function processCheckoutOrder(e) {
+            e.preventDefault();
+            const item = state.checkoutItem;
+            if (!item) return;
+
+            const buyerData = {};
+            const emailEl = document.getElementById('input-buyer-email');
+            const waEl = document.getElementById('input-buyer-wa');
+            const gbEl = document.getElementById('input-buyer-gb');
+            const targetEl = document.getElementById('input-target-wa');
+
+            if (emailEl) buyerData.email = emailEl.value.trim();
+            if (waEl) buyerData.whatsapp = waEl.value.trim();
+            if (gbEl) buyerData.groupLink = gbEl.value.trim();
+            if (targetEl) buyerData.targetNumber = targetEl.value.trim();
+
+            const subtotal = item.price;
+            let discount = 0;
+            let promoUsed = null;
+
+            if (state.appliedPromo) {
+                discount = state.appliedPromo.type === 'percent'
+                    ? Math.round((subtotal * state.appliedPromo.value) / 100)
+                    : Math.min(subtotal, state.appliedPromo.value);
+                promoUsed = state.appliedPromo.code;
+                // Increment promo usage
+                const promoIdx = state.promos.findIndex(p => p.code === state.appliedPromo.code);
+                if (promoIdx !== -1) state.promos[promoIdx].used += 1;
+            }
+
+            const total = Math.max(0, subtotal - discount);
+            const orderId = 'ABI-' + Math.floor(1000 + Math.random() * 9000);
+            const timestamp = new Date().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' });
+
+            const newOrder = {
+                id: orderId,
+                date: timestamp,
+                category: item.category,
+                itemName: item.name,
+                subtotal,
+                discount,
+                total,
+                promoCode: promoUsed,
+                buyerData,
+                status: 'Menunggu Konfirmasi'
+            };
+
+            state.orders.unshift(newOrder);
+            saveState();
+
+            // Build WhatsApp & Email Confirmation Links
+            const { waLink, emailLink } = buildConfirmationLinks(newOrder);
+
+            document.getElementById('receipt-order-id').textContent = orderId;
+            document.getElementById('receipt-wa-btn').href = waLink;
+
+            const emailBtn = document.getElementById('receipt-email-btn');
+            emailBtn.href = emailLink;
+            if (item.category === 'Jasteb' || item.category === 'Reseller') {
+                emailBtn.classList.remove('hidden');
+            } else {
+                emailBtn.classList.add('hidden');
+            }
+
+            // Populate Receipt Details Box
+            let detailsHtml = `
+                <div class="flex justify-between"><span class="text-zinc-400">Layanan:</span><span class="font-semibold text-white">${newOrder.category} — ${newOrder.itemName}</span></div>
+                <div class="flex justify-between"><span class="text-zinc-400">Total Bayar:</span><span class="font-mono font-bold text-champagne-300">${formatRupiah(newOrder.total)}</span></div>
+            `;
+            if (buyerData.email) detailsHtml += `<div class="flex justify-between"><span class="text-zinc-400">Email:</span><span class="font-mono text-zinc-200">${buyerData.email}</span></div>`;
+            if (buyerData.whatsapp) detailsHtml += `<div class="flex justify-between"><span class="text-zinc-400">No WhatsApp:</span><span class="font-mono text-zinc-200">${buyerData.whatsapp}</span></div>`;
+            if (buyerData.groupLink) detailsHtml += `<div class="flex justify-between gap-4"><span class="text-zinc-400 shrink-0">Link GB:</span><span class="font-mono text-zinc-200 truncate">${buyerData.groupLink}</span></div>`;
+            if (buyerData.targetNumber) detailsHtml += `<div class="flex justify-between"><span class="text-zinc-400">No Target:</span><span class="font-mono text-zinc-200">${buyerData.targetNumber}</span></div>`;
+
+            document.getElementById('receipt-details-box').innerHTML = detailsHtml;
+
+            document.getElementById('checkout-step-form').classList.add('hidden');
+            document.getElementById('checkout-step-success').classList.remove('hidden');
+            showToast('Pesanan dibuat! Silakan konfirmasi ke Admin.', 'success');
+        }
+
+        function buildConfirmationLinks(order) {
+            let lines = [
+                `Halo Admin *ABI STORE*, saya sudah melakukan pembayaran via QRIS.`,
+                ``,
+                `*DETAIL PESANAN:*`,
+                `• ID Transaksi: *${order.id}*`,
+                `• Kategori: ${order.category}`,
+                `• Paket/Produk: *${order.itemName}*`,
+                `• Total Bayar: *${formatRupiah(order.total)}*${order.promoCode ? ` (Promo: ${order.promoCode})` : ''}`
+            ];
+
+            if (order.buyerData.email) lines.push(`• Email: ${order.buyerData.email}`);
+            if (order.buyerData.whatsapp) lines.push(`• No WhatsApp: ${order.buyerData.whatsapp}`);
+            if (order.buyerData.groupLink) lines.push(`• Link Grup (GB): ${order.buyerData.groupLink}`);
+            if (order.buyerData.targetNumber) lines.push(`• Nomor Target: ${order.buyerData.targetNumber}`);
+
+            lines.push(``, `Berikut saya lampirkan bukti transfer QRIS. Mohon segera diproses ya Min!`);
+
+            const messageText = lines.join('\n');
+            const waLink = `https://wa.me/${STORE_CONFIG.adminWa}?text=${encodeURIComponent(messageText)}`;
+            const emailSubject = `[ORDER ${order.id}] ${order.category} - ${order.itemName}`;
+            const emailLink = `mailto:${STORE_CONFIG.adminEmail}?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(messageText.replace(/\*/g, ''))}`;
+
+            return { waLink, emailLink };
+        }
+
+        function openQrisModal() {
+            openModal('qris-zoom-modal');
+        }
+
+        // =====================================================================
+        // 7. BUYER DASHBOARD (RIWAYAT & STATUS PESANAN PEMBELI)
+        // =====================================================================
+        function updateBuyerBadge() {
+            const badge = document.getElementById('buyer-order-badge');
+            if (state.orders.length > 0) {
+                badge.textContent = state.orders.length;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        function openBuyerDashboard() {
+            renderBuyerOrders();
+            openModal('buyer-dashboard-modal');
+        }
+
+        function renderBuyerOrders() {
+            const container = document.getElementById('buyer-orders-container');
+            const query = (document.getElementById('buyer-search-input').value || '').toLowerCase().trim();
+
+            const filtered = state.orders.filter(o => {
+                if (!query) return true;
+                return o.id.toLowerCase().includes(query) ||
+                       o.itemName.toLowerCase().includes(query) ||
+                       (o.buyerData.email && o.buyerData.email.toLowerCase().includes(query)) ||
+                       (o.buyerData.whatsapp && o.buyerData.whatsapp.toLowerCase().includes(query));
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-10 space-y-2">
+                        <i class="fa-solid fa-box-open text-3xl text-zinc-600"></i>
+                        <p class="text-sm text-zinc-400">Belum ada riwayat pesanan yang ditemukan.</p>
+                        <p class="text-xs text-zinc-500">Pesanan yang Anda buat akan otomatis muncul di dashboard ini.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(order => {
+                const { waLink, emailLink } = buildConfirmationLinks(order);
+                const statusBadge = getOrderStatusBadge(order.status);
+                return `
+                    <div class="bg-obsidian-950/90 border border-white/10 rounded-2xl p-4 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2.5">
+                            <div>
+                                <span class="font-mono text-xs font-bold text-champagne-300">${order.id}</span>
+                                <span class="text-[11px] text-zinc-500 ml-2">${order.date}</span>
+                            </div>
+                            ${statusBadge}
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <span class="text-[11px] text-champagne-400 font-semibold">${order.category}</span>
+                                <h5 class="text-sm font-bold text-white">${order.itemName}</h5>
+                                <div class="text-[11px] text-zinc-400 mt-1 space-y-0.5">
+                                    ${order.buyerData.email ? `<div>Email: <span class="text-zinc-200 font-mono">${order.buyerData.email}</span></div>` : ''}
+                                    ${order.buyerData.whatsapp ? `<div>WA: <span class="text-zinc-200 font-mono">${order.buyerData.whatsapp}</span></div>` : ''}
+                                    ${order.buyerData.groupLink ? `<div class="truncate max-w-xs">Link GB: <span class="text-zinc-200">${order.buyerData.groupLink}</span></div>` : ''}
+                                    ${order.buyerData.targetNumber ? `<div>Target: <span class="text-zinc-200 font-mono">${order.buyerData.targetNumber}</span></div>` : ''}
+                                </div>
+                            </div>
+                            <div class="sm:text-right">
+                                <span class="text-[10px] text-zinc-500 block">Total Dibayar</span>
+                                <span class="font-mono text-base font-bold text-champagne-300">${formatRupiah(order.total)}</span>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-white/5">
+                            <a href="${waLink}" target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 text-[11px] font-semibold inline-flex items-center gap-1.5 transition">
+                                <i class="fa-brands fa-whatsapp"></i> Konfirmasi WA Admin
+                            </a>
+                            ${(order.category === 'Jasteb' || order.category === 'Reseller') ? `
+                                <a href="${emailLink}" class="px-3 py-1.5 rounded-lg bg-champagne-400/15 hover:bg-champagne-400/25 text-champagne-200 border border-champagne-400/30 text-[11px] font-semibold inline-flex items-center gap-1.5 transition">
+                                    <i class="fa-solid fa-envelope"></i> Kirim Email Admin
+                                </a>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function getOrderStatusBadge(status) {
+            if (status === 'Selesai') {
+                return `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/35">✓ Selesai</span>`;
+            } else if (status === 'Diproses') {
+                return `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-sky-500/20 text-sky-300 border border-sky-500/35">⚙ Sedang Diproses</span>`;
+            }
+            return `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/35">⏳ Menunggu Konfirmasi</span>`;
+        }
+
+        // =====================================================================
+        // 8. SECRET ADMIN ACCESS & CONTROL CENTER
+        // =====================================================================
+        let logoClickCount = 0;
+        let logoClickTimer = null;
+
+        function handleLogoSecretClick() {
+            logoClickCount++;
+            clearTimeout(logoClickTimer);
+            logoClickTimer = setTimeout(() => { logoClickCount = 0; }, 1800);
+
+            if (logoClickCount >= 5) {
+                logoClickCount = 0;
+                if (state.isAdminAuthenticated) {
+                    toggleAdminView();
+                } else {
+                    openAdminLoginModal();
+                }
+            }
+        }
+
+        function openAdminLoginModal() {
+            if (state.isAdminAuthenticated) {
+                state.isAdminViewOpen = true;
+                syncAdminViewUI();
+                return;
+            }
+            document.getElementById('admin-passcode-input').value = '';
+            openModal('admin-login-modal');
+        }
+
+        function verifyAdminAccess(e) {
+            e.preventDefault();
+            const input = document.getElementById('admin-passcode-input').value.trim();
+            if (input === state.settings.adminCode) {
+                state.isAdminAuthenticated = true;
+                state.isAdminViewOpen = true;
+                sessionStorage.setItem('abi_admin_auth', 'true');
+                closeModal('admin-login-modal');
+                syncAdminViewUI();
+                renderAllAdminPanels();
+                showToast('Otorisasi berhasil. Selamat datang di Panel Admin!', 'success');
+            } else {
+                showToast('Kode otorisasi tidak valid.', 'error');
+            }
+        }
+
+        function toggleAdminView() {
+            if (!state.isAdminAuthenticated) return;
+            state.isAdminViewOpen = !state.isAdminViewOpen;
+            syncAdminViewUI();
+            if (state.isAdminViewOpen) renderAllAdminPanels();
+        }
+
+        function logoutAdmin() {
+            state.isAdminAuthenticated = false;
+            state.isAdminViewOpen = false;
+            sessionStorage.removeItem('abi_admin_auth');
+            syncAdminViewUI();
+            showToast('Sesi Admin telah dikunci.', 'info');
+        }
+
+        function syncAdminViewUI() {
+            const toggleBtn = document.getElementById('admin-mode-toggle-btn');
+            const toggleLabel = document.getElementById('admin-toggle-label');
+            const storefront = document.getElementById('storefront-view');
+            const adminPanel = document.getElementById('admin-panel-view');
+
+            if (state.isAdminAuthenticated) {
+                toggleBtn.classList.remove('hidden');
+                toggleBtn.classList.add('inline-flex');
+            } else {
+                toggleBtn.classList.add('hidden');
+                toggleBtn.classList.remove('inline-flex');
+            }
+
+            if (state.isAdminAuthenticated && state.isAdminViewOpen) {
+                storefront.classList.add('hidden');
+                adminPanel.classList.remove('hidden');
+                toggleLabel.textContent = 'Lihat Toko';
+            } else {
+                storefront.classList.remove('hidden');
+                adminPanel.classList.add('hidden');
+                toggleLabel.textContent = 'Panel Admin';
+            }
+        }
+
+        function switchAdminTab(tabName) {
+            document.querySelectorAll('.admin-tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`admin-tab-${tabName}`).classList.remove('hidden');
+
+            document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+                if (btn.dataset.admintab === tabName) {
+                    btn.className = 'admin-tab-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-champagne-400 text-obsidian-950 transition whitespace-nowrap';
+                } else {
+                    btn.className = 'admin-tab-btn px-4 py-2.5 rounded-xl text-xs font-semibold bg-obsidian-850 text-zinc-300 hover:text-white transition whitespace-nowrap';
+                }
+            });
+        }
+
+        function renderAllAdminPanels() {
+            renderAdminStats();
+            renderAdminOrders();
+            renderAdminProducts();
+            renderAdminEpep();
+            renderAdminPromos();
+            loadAdminSettingsForm();
+        }
+
+        function renderAdminStats() {
+            const totalRevenue = state.orders.filter(o => o.status === 'Selesai').reduce((acc, o) => acc + o.total, 0);
+            const pendingCount = state.orders.filter(o => o.status === 'Menunggu Konfirmasi').length;
+            const readyEpep = state.epepAccounts.filter(a => a.status === 'Tersedia').length;
+
+            document.getElementById('admin-stats-grid').innerHTML = `
+                <div class="glass-card rounded-2xl p-4">
+                    <span class="text-xs text-zinc-400">Total Pesanan</span>
+                    <div class="font-mono text-2xl font-bold text-white mt-1">${state.orders.length}</div>
+                </div>
+                <div class="glass-card rounded-2xl p-4">
+                    <span class="text-xs text-zinc-400">Menunggu Proses</span>
+                    <div class="font-mono text-2xl font-bold text-amber-400 mt-1">${pendingCount}</div>
+                </div>
+                <div class="glass-card rounded-2xl p-4">
+                    <span class="text-xs text-zinc-400">Omzet Selesai</span>
+                    <div class="font-mono text-xl font-bold text-emerald-400 mt-1">${formatRupiah(totalRevenue)}</div>
+                </div>
+                <div class="glass-card rounded-2xl p-4">
+                    <span class="text-xs text-zinc-400">Akun Epep Ready</span>
+                    <div class="font-mono text-2xl font-bold text-champagne-300 mt-1">${readyEpep}</div>
+                </div>
+            `;
+        }
+
+        // --- Admin Orders Management ---
+        function renderAdminOrders() {
+            const container = document.getElementById('admin-orders-list');
+            if (state.orders.length === 0) {
+                container.innerHTML = `<div class="glass-card rounded-2xl p-8 text-center text-xs text-zinc-400">Belum ada pesanan masuk.</div>`;
+                return;
+            }
+
+            container.innerHTML = state.orders.map(order => `
+                <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div class="space-y-1.5">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="font-mono text-xs font-bold text-champagne-300">${order.id}</span>
+                            <span class="text-xs text-zinc-500">• ${order.date}</span>
+                            ${getOrderStatusBadge(order.status)}
+                        </div>
+                        <h4 class="text-sm font-bold text-white">${order.category} — ${order.itemName} (${formatRupiah(order.total)})</h4>
+                        <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-zinc-300">
+                            ${order.buyerData.email ? `<span><i class="fa-regular fa-envelope text-champagne-400 mr-1"></i>${order.buyerData.email}</span>` : ''}
+                            ${order.buyerData.whatsapp ? `<span><i class="fa-brands fa-whatsapp text-emerald-400 mr-1"></i>${order.buyerData.whatsapp}</span>` : ''}
+                            ${order.buyerData.groupLink ? `<span><i class="fa-solid fa-link text-sky-400 mr-1"></i>${order.buyerData.groupLink}</span>` : ''}
+                            ${order.buyerData.targetNumber ? `<span><i class="fa-solid fa-crosshairs text-rose-400 mr-1"></i>${order.buyerData.targetNumber}</span>` : ''}
+                            ${order.promoCode ? `<span class="text-emerald-400 font-mono">[Promo: ${order.promoCode}]</span>` : ''}
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2 shrink-0">
+                        <select onchange="updateOrderStatus('${order.id}', this.value)" class="bg-obsidian-950 border border-white/15 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-champagne-400">
+                            <option value="Menunggu Konfirmasi" ${order.status === 'Menunggu Konfirmasi' ? 'selected' : ''}>Menunggu Konfirmasi</option>
+                            <option value="Diproses" ${order.status === 'Diproses' ? 'selected' : ''}>Diproses</option>
+                            <option value="Selesai" ${order.status === 'Selesai' ? 'selected' : ''}>Selesai</option>
+                        </select>
+                        <button onclick="deleteAdminOrder('${order.id}')" class="p-2 rounded-xl bg-rose-500/15 text-rose-300 hover:bg-rose-500/25 text-xs" title="Hapus Pesanan">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateOrderStatus(orderId, newStatus) {
+            const idx = state.orders.findIndex(o => o.id === orderId);
+            if (idx !== -1) {
+                state.orders[idx].status = newStatus;
+                saveState();
+                renderAdminStats();
+                renderAdminOrders();
+                showToast(`Status pesanan ${orderId} diubah menjadi "${newStatus}".`, 'success');
+            }
+        }
+
+        function deleteAdminOrder(orderId) {
+            state.orders = state.orders.filter(o => o.id !== orderId);
+            saveState();
+            renderAdminStats();
+            renderAdminOrders();
+            showToast(`Pesanan ${orderId} dihapus.`, 'info');
+        }
+
+        function exportOrdersCSV() {
+            if (state.orders.length === 0) {
+                showToast('Tidak ada data pesanan untuk diexport.', 'error');
+                return;
+            }
+            const headers = ['ID Transaksi', 'Tanggal', 'Kategori', 'Produk', 'Total', 'Promo', 'Email', 'WhatsApp', 'Link GB', 'Target', 'Status'];
+            const rows = state.orders.map(o => [
+                o.id, o.date, o.category, o.itemName, o.total, o.promoCode || '-',
+                o.buyerData.email || '-', o.buyerData.whatsapp || '-', o.buyerData.groupLink || '-', o.buyerData.targetNumber || '-', o.status
+            ]);
+            const csvContent = [headers, ...rows].map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `ABI-STORE-Orders-${new Date().toISOString().slice(0, 10)}.csv`;
+            link.click();
+            showToast('Data transaksi berhasil diexport ke CSV!', 'success');
+        }
+
+        // --- Admin Products CRUD ---
+        function renderAdminProducts() {
+            const tbody = document.getElementById('admin-products-tbody');
+            tbody.innerHTML = state.products.map(p => `
+                <tr class="hover:bg-white/[0.02]">
+                    <td class="py-3 px-3 font-semibold text-champagne-300">${p.category}</td>
+                    <td class="py-3 px-3">
+                        <div class="font-bold text-white">${p.name}</div>
+                        <div class="text-[11px] text-zinc-400">${p.desc || ''}</div>
+                    </td>
+                    <td class="py-3 px-3 font-mono text-zinc-200">${formatRupiah(p.price)}</td>
+                    <td class="py-3 px-3">
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${p.available ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'}">
+                            ${p.available ? 'Tersedia' : 'Belum Tersedia'}
+                        </span>
+                    </td>
+                    <td class="py-3 px-3 text-right space-x-1.5 whitespace-nowrap">
+                        <button onclick="editAdminProduct('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-champagne-400/15 text-champagne-300 hover:bg-champagne-400/25"><i class="fa-solid fa-pen"></i></button>
+                        <button onclick="deleteAdminProduct('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 text-rose-300 hover:bg-rose-500/25"><i class="fa-solid fa-trash"></i></button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function saveAdminProduct(e) {
+            e.preventDefault();
+            const editId = document.getElementById('prod-edit-id').value;
+            const category = document.getElementById('prod-category').value;
+            const name = document.getElementById('prod-name').value.trim();
+            const price = Number(document.getElementById('prod-price').value);
+            const available = document.getElementById('prod-available').value === 'true';
+            const desc = document.getElementById('prod-desc').value.trim();
+
+            if (editId) {
+                const idx = state.products.findIndex(p => p.id === editId);
+                if (idx !== -1) {
+                    state.products[idx] = { id: editId, category, name, price, available, desc };
+                    showToast('Produk berhasil diperbarui!', 'success');
+                }
+            } else {
+                state.products.push({
+                    id: 'prod-' + Date.now(),
+                    category, name, price, available, desc
+                });
+                showToast('Produk baru berhasil ditambahkan!', 'success');
+            }
+
+            saveState();
+            resetProductForm();
+            renderAdminProducts();
+            renderCatalog();
+        }
+
+        function editAdminProduct(id) {
+            const p = state.products.find(item => item.id === id);
+            if (!p) return;
+            document.getElementById('product-form-title').textContent = 'Edit Paket / Layanan';
+            document.getElementById('prod-edit-id').value = p.id;
+            document.getElementById('prod-category').value = p.category;
+            document.getElementById('prod-name').value = p.name;
+            document.getElementById('prod-price').value = p.price;
+            document.getElementById('prod-available').value = String(p.available);
+            document.getElementById('prod-desc').value = p.desc || '';
+            document.getElementById('cancel-prod-edit').classList.remove('hidden');
+        }
+
+        function resetProductForm() {
+            document.getElementById('product-form-title').textContent = 'Tambah Paket / Produk Layanan Baru';
+            document.getElementById('admin-product-form').reset();
+            document.getElementById('prod-edit-id').value = '';
+            document.getElementById('cancel-prod-edit').classList.add('hidden');
+        }
+
+        function deleteAdminProduct(id) {
+            state.products = state.products.filter(p => p.id !== id);
+            saveState();
+            renderAdminProducts();
+            renderCatalog();
+            showToast('Produk dihapus dari katalog.', 'info');
+        }
+
+        // --- Admin Epep Accounts Management ---
+        function handleEpepImageUpload(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(evt) {
+                document.getElementById('epep-image-url').value = evt.target.result;
+                showToast('Foto screenshot berhasil dimuat!', 'success');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function saveAdminEpep(e) {
+            e.preventDefault();
+            const editId = document.getElementById('epep-edit-id').value;
+            const title = document.getElementById('epep-title').value.trim();
+            const price = Number(document.getElementById('epep-price').value);
+            const login = document.getElementById('epep-login').value;
+            const rank = document.getElementById('epep-rank').value.trim();
+            const status = document.getElementById('epep-status').value;
+            const image = document.getElementById('epep-image-url').value.trim() || 'https://placehold.co/600x360/14141d/d4af37?text=AKUN+EPEP+ABI+STORE';
+            const specs = document.getElementById('epep-specs').value.trim();
+
+            if (editId) {
+                const idx = state.epepAccounts.findIndex(a => a.id === editId);
+                if (idx !== -1) {
+                    state.epepAccounts[idx] = { id: editId, title, price, login, rank, status, image, specs };
+                    showToast('Data Akun Epep diperbarui!', 'success');
+                }
+            } else {
+                state.epepAccounts.unshift({
+                    id: 'ff-' + Math.floor(100 + Math.random() * 900),
+                    title, price, login, rank, status, image, specs
+                });
+                showToast('Akun Epep baru berhasil diposting ke etalase!', 'success');
+            }
+
+            saveState();
+            resetEpepForm();
+            renderAdminEpep();
+            renderAdminStats();
+            renderCatalog();
+        }
+
+        function renderAdminEpep() {
+            const container = document.getElementById('admin-epep-list');
+            container.innerHTML = state.epepAccounts.map(acc => `
+                <div class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <img src="${acc.image}" onerror="this.src='https://placehold.co/600x360/14141d/d4af37?text=AKUN+EPEP'" class="w-full h-36 object-cover">
+                        <div class="p-4 space-y-1.5">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${acc.status === 'Tersedia' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'}">${acc.status}</span>
+                                <span class="font-mono text-xs font-bold text-champagne-300">${formatRupiah(acc.price)}</span>
+                            </div>
+                            <h4 class="font-bold text-sm text-white">${acc.title}</h4>
+                            <p class="text-[11px] text-zinc-400 line-clamp-2">${acc.specs}</p>
+                        </div>
+                    </div>
+                    <div class="px-4 pb-4 flex items-center gap-2">
+                        <button onclick="editAdminEpep('${acc.id}')" class="flex-1 py-2 rounded-xl bg-champagne-400/15 text-champagne-300 text-xs font-semibold hover:bg-champagne-400/25">Edit</button>
+                        <button onclick="deleteAdminEpep('${acc.id}')" class="py-2 px-3 rounded-xl bg-rose-500/15 text-rose-300 text-xs hover:bg-rose-500/25"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function editAdminEpep(id) {
+            const acc = state.epepAccounts.find(a => a.id === id);
+            if (!acc) return;
+            document.getElementById('epep-form-title').textContent = 'Edit Postingan Akun Epep';
+            document.getElementById('epep-edit-id').value = acc.id;
+            document.getElementById('epep-title').value = acc.title;
+            document.getElementById('epep-price').value = acc.price;
+            document.getElementById('epep-login').value = acc.login;
+            document.getElementById('epep-rank').value = acc.rank;
+            document.getElementById('epep-status').value = acc.status;
+            document.getElementById('epep-image-url').value = acc.image;
+            document.getElementById('epep-specs').value = acc.specs;
+            document.getElementById('cancel-epep-edit').classList.remove('hidden');
+        }
+
+        function resetEpepForm() {
+            document.getElementById('epep-form-title').textContent = 'Posting Akun Epep (Free Fire) Baru';
+            document.getElementById('admin-epep-form').reset();
+            document.getElementById('epep-edit-id').value = '';
+            document.getElementById('cancel-epep-edit').classList.add('hidden');
+        }
+
+        function deleteAdminEpep(id) {
+            state.epepAccounts = state.epepAccounts.filter(a => a.id !== id);
+            saveState();
+            renderAdminEpep();
+            renderAdminStats();
+            renderCatalog();
+            showToast('Postingan Akun Epep dihapus.', 'info');
+        }
+
+        // --- Admin Promo Codes ---
+        function createPromoCode(e) {
+            e.preventDefault();
+            const code = document.getElementById('promo-code-input').value.trim().toUpperCase();
+            const type = document.getElementById('promo-type-input').value;
+            const value = Number(document.getElementById('promo-value-input').value);
+            const quota = Number(document.getElementById('promo-quota-input').value);
+
+            if (state.promos.some(p => p.code === code)) {
+                showToast('Kode promo tersebut sudah ada!', 'error');
+                return;
+            }
+
+            state.promos.unshift({ code, type, value, quota, used: 0 });
+            saveState();
+            e.target.reset();
+            renderAdminPromos();
+            showToast(`Kode promo "${code}" berhasil dibuat!`, 'success');
+        }
+
+        function renderAdminPromos() {
+            const container = document.getElementById('admin-promos-list');
+            container.innerHTML = state.promos.map(p => `
+                <div class="bg-obsidian-950/90 border border-champagne-400/25 rounded-2xl p-4 flex items-center justify-between gap-3">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-mono text-sm font-bold text-champagne-300">${p.code}</span>
+                            <button onclick="copyTextToClipboard('${p.code}', 'Kode Promo')" class="text-xs text-zinc-400 hover:text-white" title="Salin Kode">
+                                <i class="fa-regular fa-copy"></i>
+                            </button>
+                        </div>
+                        <p class="text-xs text-emerald-400 font-semibold mt-0.5">
+                            Diskon ${p.type === 'percent' ? p.value + '%' : formatRupiah(p.value)}
+                        </p>
+                        <p class="text-[11px] text-zinc-500 mt-0.5">Terpakai: ${p.used} / ${p.quota}</p>
+                    </div>
+                    <button onclick="deletePromoCode('${p.code}')" class="p-2 rounded-xl bg-rose-500/15 text-rose-300 hover:bg-rose-500/25 text-xs">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function deletePromoCode(code) {
+            state.promos = state.promos.filter(p => p.code !== code);
+            saveState();
+            renderAdminPromos();
+            showToast(`Kode promo "${code}" dihapus.`, 'info');
+        }
+
+        // --- Admin Schedule & Settings ---
+        function loadAdminSettingsForm() {
+            document.getElementById('setting-store-status').value = state.settings.mode;
+            document.getElementById('setting-open-time').value = state.settings.openTime;
+            document.getElementById('setting-close-time').value = state.settings.closeTime;
+            document.getElementById('setting-announcement').value = state.settings.announcement;
+        }
+
+        function saveStoreSettings(e) {
+            e.preventDefault();
+            state.settings.mode = document.getElementById('setting-store-status').value;
+            state.settings.openTime = document.getElementById('setting-open-time').value;
+            state.settings.closeTime = document.getElementById('setting-close-time').value;
+            state.settings.announcement = document.getElementById('setting-announcement').value.trim();
+
+            const newAdminCode = document.getElementById('setting-admin-code').value.trim();
+            if (newAdminCode) {
+                state.settings.adminCode = newAdminCode;
+                document.getElementById('setting-admin-code').value = '';
+            }
+
+            saveState();
+            evaluateStoreStatus();
+            showToast('Jadwal & pengaturan toko berhasil disimpan!', 'success');
+        }
+
+        // =====================================================================
+        // 9. INITIALIZATION ON WINDOW LOAD
+        // =====================================================================
+        window.onload = function () {
+            evaluateStoreStatus();
+            renderCatalog();
+            updateBuyerBadge();
+            syncAdminViewUI();
+            if (state.isAdminAuthenticated) {
+                renderAllAdminPanels();
+            }
+            // Refresh store schedule status every 60 seconds
+            setInterval(evaluateStoreStatus, 60000);
+        };
+    </script>
+</body>
+</html>
